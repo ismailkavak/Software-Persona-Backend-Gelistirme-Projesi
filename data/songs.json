@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1",
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "album": "A Night at the Opera",
+    "releaseDate": "1975-10-31",
+    "genre": "Rock"
+  },
+  {
+    "id": "2",
+    "title": "Billie Jean",
+    "artist": "Michael Jackson",
+    "album": "Thriller",
+    "releaseDate": "1983-01-02",
+    "genre": "Pop"
+  },
+  {
+    "id": 1797194663193,
+    "title": "İsmail Kavak",
+    "artist": "İsmail",
+    "album": "Minecraft",
+    "releaseDate": "1975-10-31",
+    "genre": "Rock"
+  }
+]
