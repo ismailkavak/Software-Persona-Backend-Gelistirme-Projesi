@@ -22,5 +22,29 @@
     "album": "Minecraft",
     "releaseDate": "1975-10-31",
     "genre": "Rock"
+  },
+  {
+    "id": 1797264103274,
+    "title": "İsmail Kavak",
+    "artist": "İsmail",
+    "album": "Minecraft",
+    "releaseDate": "1975-10-31",
+    "genre": "Pop"
+  },
+  {
+    "id": 1797264118929,
+    "title": "İsmail Kavak",
+    "artist": "İsmail",
+    "album": "Minecraft",
+    "releaseDate": "1975-10-31",
+    "genre": "Pop"
+  },
+  {
+    "id": 17972641189288,
+    "title": "İsmail Kavak",
+    "artist": "İsmail",
+    "album": "Rocket",
+    "releaseDate": "1975-10-31",
+    "genre": "Metal"
   }
 ]

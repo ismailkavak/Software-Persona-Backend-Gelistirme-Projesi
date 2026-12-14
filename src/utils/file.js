@@ -2,7 +2,7 @@ const fs = require("fs/promises");
 const path = require("path");
 
 const getFilePath = (fileName) => {
-  return path.join(__dirname, "../data", fileName);
+  return path.join(__dirname, "../../data", fileName);
 };
 
 async function readData() {
@@ -28,7 +28,7 @@ module.exports = { readData, writeData };
           artist: "İsmail",
           album: "Minecraft",
           releaseDate: "1975-10-31",
-          genre: "Rock",
+          genre: "Pop",
         },
       ];
       await writeData(newList);
