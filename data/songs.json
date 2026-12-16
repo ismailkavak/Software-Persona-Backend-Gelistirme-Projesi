@@ -16,35 +16,51 @@
     "genre": "Pop"
   },
   {
-    "id": 1797194663193,
-    "title": "İsmail Kavak",
-    "artist": "İsmail",
-    "album": "Minecraft",
+    "id": "5c7cf229-8cba-49c7-9499-05c62ab22135",
+    "title": "Bohemian Rhapsody",
+    "artist": "ismaill",
+    "album": "A Night at the Opera",
     "releaseDate": "1975-10-31",
     "genre": "Rock"
   },
   {
-    "id": 1797264103274,
-    "title": "İsmail Kavak",
-    "artist": "İsmail",
-    "album": "Minecraft",
-    "releaseDate": "1975-10-31",
-    "genre": "Pop"
+    "id": "4382a83a-7641-4d86-badd-50343dc542c9",
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "album": "A Night at the Opera",
+    "releaseDate": "10-11-2016",
+    "genre": "Rock"
   },
   {
-    "id": 1797264118929,
-    "title": "İsmail Kavak",
-    "artist": "İsmail",
-    "album": "Minecraft",
-    "releaseDate": "1975-10-31",
-    "genre": "Pop"
+    "id": "401db118-1001-4eb7-ab54-b9e2c52c0086",
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "album": "A Night at the Opera",
+    "releaseDate": "10-11-2016",
+    "genre": "Rock"
   },
   {
-    "id": 17972641189288,
-    "title": "İsmail Kavak",
-    "artist": "İsmail",
-    "album": "Rocket",
-    "releaseDate": "1975-10-31",
-    "genre": "Metal"
+    "id": "44e82239-c468-495b-9e75-6262ca7e5ec0",
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "album": "A Night at the Opera",
+    "releaseDate": "10-11-2016",
+    "genre": "Rock"
+  },
+  {
+    "id": "70dc45a2-2348-41b5-aefd-2645284feaa5",
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "album": "A Night at the Opera",
+    "releaseDate": "10-11-2016",
+    "genre": "Rock"
+  },
+  {
+    "id": "2bb748c0-e1ee-4279-8a12-71cf7946c2ac",
+    "title": "Bohemian Rhapsodyy",
+    "artist": "Queen",
+    "album": "A Night at the Opera",
+    "releaseDate": "10-11-2016",
+    "genre": "Rock"
   }
 ]
