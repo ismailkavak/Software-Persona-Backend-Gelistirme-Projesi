@@ -5,7 +5,6 @@ const logger = require("./middleware/logger");
 
 app.use(express.json());
 app.use(logger);
-
 app.use("/songs", songsRouter);
 
 app.get("/", (req, res) => {

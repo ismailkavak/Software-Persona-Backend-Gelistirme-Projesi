@@ -5,10 +5,9 @@ const logger = (req, res, next) => {
   res.on("finish", () => {
     const duration = Date.now() - start;
 
-    let color = "\x1b[32m"; // yeşil: 2xx, 3xx
-    if (res.statusCode >= 500)
-      color = "\x1b[31m"; // kırmızı: 5xx
-    else if (res.statusCode >= 400) color = "\x1b[33m"; // sarı: 4xx
+    let color = "\x1b[32m";
+    if (res.statusCode >= 500) color = "\x1b[31m";
+    else if (res.statusCode >= 400) color = "\x1b[33m";
     const reset = "\x1b[0m";
 
     console.log(

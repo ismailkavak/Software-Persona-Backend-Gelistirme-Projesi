@@ -37,7 +37,7 @@ function validate(requireAll) {
     }
 
     if (requireAll) {
-      const songs = await readData();
+      let songs = await readData();
       const duplicate = songs.some(
         (song) =>
           song.title === cleaned.title && song.artist === cleaned.artist,
@@ -45,7 +45,7 @@ function validate(requireAll) {
       if (duplicate) {
         return res.status(409).json({
           message: "Validation failed",
-          errors: ["A song with the same title and artist already exists"],
+          errors: ["A song with the same title and artist already exists."],
         });
       }
     }

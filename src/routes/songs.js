@@ -8,15 +8,24 @@ const {
 } = require("../middleware/validateSong");
 
 router.get("/", async (req, res) => {
-  const songs = await readData();
+  let songs = await readData();
 
+  const filters = ["title", "artist", "album", "genre"];
+  for (const field of filters) {
+    const value = req.query[field];
+    if (value) {
+      songs = songs.filter((song) =>
+        String(song[field]).toLowerCase().includes(String(value).toLowerCase()),
+      );
+    }
+  }
   res.status(200).json(songs);
 });
 
 router.post("/", validateCreate, async (req, res) => {
   const bodyData = req.body;
   const newSong = { id: crypto.randomUUID(), ...bodyData };
-  const songs = await readData();
+  let songs = await readData();
 
   await writeData([...songs, newSong]);
   res.status(201).json(newSong);
@@ -24,7 +33,7 @@ router.post("/", validateCreate, async (req, res) => {
 
 router.put("/:id", validateUpdate, async (req, res) => {
   const { id } = req.params;
-  const songs = await readData();
+  let songs = await readData();
   const songsIndex = songs.findIndex((song) => song.id === id);
 
   if (songsIndex === -1) {
@@ -38,7 +47,7 @@ router.put("/:id", validateUpdate, async (req, res) => {
 
 router.delete("/:id", async (req, res) => {
   const { id } = req.params;
-  const songs = await readData();
+  let songs = await readData();
   const songsIndex = songs.findIndex((song) => song.id === id);
 
   if (songsIndex === -1) {
