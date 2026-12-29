@@ -10,13 +10,18 @@ const {
 router.get("/", async (req, res) => {
   let songs = await readData();
 
-  const filters = ["title", "artist", "album", "genre"];
-  for (const field of filters) {
-    const value = req.query[field];
-    if (value) {
-      songs = songs.filter((song) =>
-        String(song[field]).toLowerCase().includes(String(value).toLowerCase()),
-      );
+  if (Object.keys(req.query).length !== 0) {
+    const filters = ["title", "artist", "album", "genre"];
+    for (const field of filters) {
+      const value = req.query[field];
+      if (value) {
+        songs = songs.filter((song) =>
+          String(song[field])
+            .toLowerCase()
+            .includes(String(value).toLowerCase().trim()),
+        );
+        console.log(songs);
+      }
     }
   }
   res.status(200).json(songs);
