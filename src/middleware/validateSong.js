@@ -33,7 +33,10 @@ function validate(requireAll) {
     }
 
     if (errors.length > 0) {
-      return res.status(400).json({ message: "Validation failed", errors });
+      const error = new Error("Validation failed");
+      error.statusCode = 400;
+      error.errors = errors;
+      throw error;
     }
 
     if (requireAll) {
@@ -43,10 +46,12 @@ function validate(requireAll) {
           song.title === cleaned.title && song.artist === cleaned.artist,
       );
       if (duplicate) {
-        return res.status(409).json({
-          message: "Validation failed",
-          errors: ["A song with the same title and artist already exists."],
-        });
+        const error = new Error(
+          "A song with the same title and artist already exists.",
+        );
+        error.statusCode = 409;
+
+        throw error;
       }
     }
 

@@ -12,28 +12,31 @@ const sortFields = ["title", "artist", "album", "genre", "releaseDate"];
 router.get("/", async (req, res) => {
   const { sort, order = "asc", page = 1, limit = 5 } = req.query;
   if (sort && !sortFields.includes(sort)) {
-    return res
-      .status(400)
-      .json({ message: `Sort must be one of: ${sortFields.join(", ")}` });
+    const error = new Error(`Sort must be one of: ${sortFields.join(", ")}`);
+
+    error.statusCode = 400;
+    throw error;
   }
 
   if (!["asc", "desc"].includes(order)) {
-    return res.status(400).json({ message: "Order must be asc or desc." });
+    const error = new Error("Order must be asc or desc.");
+    error.statusCode = 400;
+    throw error;
   }
 
   const pageNumber = Number(page);
   const limitNumber = Number(limit);
 
   if (!Number.isInteger(pageNumber) || pageNumber < 1) {
-    return res
-      .status(400)
-      .json({ message: "Page must be a positive integer." });
+    const error = new Error("Page must be a positive integer.");
+    error.statusCode = 400;
+    throw error;
   }
 
   if (!Number.isInteger(limitNumber) || limitNumber < 1 || limitNumber > 100) {
-    return res
-      .status(400)
-      .json({ message: "Limit must be an integer between 1 and 100." });
+    const error = new Error("Limit must be an integer between 1 and 100.");
+    error.statusCode = 400;
+    throw error;
   }
 
   let songs = await readData();
@@ -85,7 +88,9 @@ router.put("/:id", validateUpdate, async (req, res) => {
   const songsIndex = songs.findIndex((song) => song.id === id);
 
   if (songsIndex === -1) {
-    return res.status(404).json({ message: "Song not found" });
+    const error = new Error("Song not found");
+    error.statusCode = 404;
+    throw error;
   }
 
   songs[songsIndex] = { ...songs[songsIndex], ...req.body };
@@ -99,7 +104,9 @@ router.delete("/:id", async (req, res) => {
   const songsIndex = songs.findIndex((song) => song.id === id);
 
   if (songsIndex === -1) {
-    return res.status(404).json({ message: "Song not found" });
+    const error = new Error("Song not found");
+    error.statusCode = 404;
+    throw error;
   }
 
   const [deletedSong] = songs.splice(songsIndex, 1);

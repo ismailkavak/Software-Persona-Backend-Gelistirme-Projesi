@@ -6,13 +6,8 @@ const getFilePath = (fileName) => {
 };
 
 async function readData() {
-  try {
-    const data = await fs.readFile(getFilePath("songs.json"), "utf-8");
-    return JSON.parse(data);
-  } catch (error) {
-    console.error("Error reading data:", error);
-    return [];
-  }
+  const data = await fs.readFile(getFilePath("songs.json"), "utf-8");
+  return JSON.parse(data);
 }
 
 async function writeData(data) {

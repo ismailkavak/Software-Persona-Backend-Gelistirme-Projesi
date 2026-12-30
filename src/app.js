@@ -2,6 +2,7 @@ const express = require("express");
 const app = express();
 const songsRouter = require("./routes/songs");
 const logger = require("./middleware/logger");
+const errorHandler = require("./middleware/errorHandler");
 
 app.use(express.json());
 app.use(logger);
@@ -14,4 +15,5 @@ app.get("/", (req, res) => {
   });
 });
 
+app.use(errorHandler);
 module.exports = app;
