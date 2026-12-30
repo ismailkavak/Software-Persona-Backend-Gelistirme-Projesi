@@ -1,7 +1,6 @@
 const logger = (req, res, next) => {
   const start = Date.now();
 
-  // Yanıt gönderilince logla
   res.on("finish", () => {
     const duration = Date.now() - start;
 
