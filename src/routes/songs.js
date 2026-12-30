@@ -7,23 +7,7 @@ const {
   validateUpdate,
 } = require("../middleware/validateSong");
 
-const sortFields = ["title", "artist", "album", "genre", "releaseDate"];
-
-router.get("/", async (req, res) => {
-  const { sort, order = "asc", page = 1, limit = 5 } = req.query;
-  if (sort && !sortFields.includes(sort)) {
-    const error = new Error(`Sort must be one of: ${sortFields.join(", ")}`);
-
-    error.statusCode = 400;
-    throw error;
-  }
-
-  if (!["asc", "desc"].includes(order)) {
-    const error = new Error("Order must be asc or desc.");
-    error.statusCode = 400;
-    throw error;
-  }
-
+function validatePagination(page, limit) {
   const pageNumber = Number(page);
   const limitNumber = Number(limit);
 
@@ -39,19 +23,50 @@ router.get("/", async (req, res) => {
     throw error;
   }
 
+  return { pageNumber, limitNumber };
+}
+
+function findSongIndex(songs, id) {
+  const songIndex = songs.findIndex((song) => song.id === id);
+
+  if (songIndex === -1) {
+    const error = new Error("Song not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  return songIndex;
+}
+
+const sortFields = ["title", "artist", "album", "genre", "releaseDate"];
+// refactor
+router.get("/", async (req, res) => {
+  const { sort, order = "asc", page = 1, limit = 5 } = req.query;
+
+  if (sort && !sortFields.includes(sort)) {
+    const error = new Error(`Sort must be one of: ${sortFields.join(", ")}`);
+    error.statusCode = 400;
+    throw error;
+  }
+
+  if (!["asc", "desc"].includes(order)) {
+    const error = new Error("Order must be asc or desc.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const { pageNumber, limitNumber } = validatePagination(page, limit);
   let songs = await readData();
 
-  if (Object.keys(req.query).length !== 0) {
-    const filters = ["title", "artist", "album", "genre"];
-    for (const field of filters) {
-      const value = req.query[field];
-      if (value) {
-        songs = songs.filter((song) =>
-          String(song[field])
-            .toLowerCase()
-            .includes(String(value).toLowerCase().trim()),
-        );
-      }
+  const filters = ["title", "artist", "album", "genre"];
+  for (const field of filters) {
+    const value = req.query[field];
+    if (value) {
+      songs = songs.filter((song) =>
+        String(song[field])
+          .toLowerCase()
+          .includes(String(value).toLowerCase().trim()),
+      );
     }
   }
 
@@ -85,31 +100,18 @@ router.post("/", validateCreate, async (req, res) => {
 router.put("/:id", validateUpdate, async (req, res) => {
   const { id } = req.params;
   let songs = await readData();
-  const songsIndex = songs.findIndex((song) => song.id === id);
+  const songIndex = findSongIndex(songs, id);
 
-  if (songsIndex === -1) {
-    const error = new Error("Song not found");
-    error.statusCode = 404;
-    throw error;
-  }
-
-  songs[songsIndex] = { ...songs[songsIndex], ...req.body };
+  songs[songIndex] = { ...songs[songIndex], ...req.body };
   await writeData(songs);
-  res.status(200).json(songs[songsIndex]);
+  res.status(200).json(songs[songIndex]);
 });
 
 router.delete("/:id", async (req, res) => {
   const { id } = req.params;
   let songs = await readData();
-  const songsIndex = songs.findIndex((song) => song.id === id);
-
-  if (songsIndex === -1) {
-    const error = new Error("Song not found");
-    error.statusCode = 404;
-    throw error;
-  }
-
-  const [deletedSong] = songs.splice(songsIndex, 1);
+  const songIndex = findSongIndex(songs, id);
+  const [deletedSong] = songs.splice(songIndex, 1);
 
   await writeData(songs);
   res.status(200).json(deletedSong);
