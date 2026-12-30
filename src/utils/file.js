@@ -15,25 +15,3 @@ async function writeData(data) {
 }
 
 module.exports = { readData, writeData };
-
-{
-  if (require.main === module) {
-    async function test() {
-      console.log("Existing songs: ", await readData());
-      const newList = [
-        ...(await readData()),
-        {
-          id: Date.now(),
-          title: "İsmail Kavak",
-          artist: "İsmail",
-          album: "Minecraft",
-          releaseDate: "1975-10-31",
-          genre: "Pop",
-        },
-      ];
-      await writeData(newList);
-      console.log("New song added the list.");
-    }
-    test();
-  }
-}
