@@ -7,7 +7,21 @@ const {
   validateUpdate,
 } = require("../middleware/validateSong");
 
+const sortFields = ["title", "artist", "album", "genre", "releaseDate"];
+
 router.get("/", async (req, res) => {
+  const { sort, order = "asc" } = req.query;
+
+  if (sort && !sortFields.includes(sort)) {
+    return res
+      .status(400)
+      .json({ message: `sort must be one of: ${sortFields.join(", ")}` });
+  }
+
+  if (!["asc", "desc"].includes(order)) {
+    return res.status(400).json({ message: "order must be asc or desc" });
+  }
+
   let songs = await readData();
 
   if (Object.keys(req.query).length !== 0) {
@@ -20,10 +34,15 @@ router.get("/", async (req, res) => {
             .toLowerCase()
             .includes(String(value).toLowerCase().trim()),
         );
-        console.log(songs);
       }
     }
   }
+
+  if (sort) {
+    const direction = order === "desc" ? -1 : 1;
+    songs.sort((a, b) => direction * a[sort].localeCompare(b[sort]));
+  }
+
   res.status(200).json(songs);
 });
 
