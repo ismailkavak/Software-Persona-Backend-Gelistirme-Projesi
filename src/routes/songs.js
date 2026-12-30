@@ -10,16 +10,30 @@ const {
 const sortFields = ["title", "artist", "album", "genre", "releaseDate"];
 
 router.get("/", async (req, res) => {
-  const { sort, order = "asc" } = req.query;
-
+  const { sort, order = "asc", page = 1, limit = 5 } = req.query;
   if (sort && !sortFields.includes(sort)) {
     return res
       .status(400)
-      .json({ message: `sort must be one of: ${sortFields.join(", ")}` });
+      .json({ message: `Sort must be one of: ${sortFields.join(", ")}` });
   }
 
   if (!["asc", "desc"].includes(order)) {
-    return res.status(400).json({ message: "order must be asc or desc" });
+    return res.status(400).json({ message: "Order must be asc or desc." });
+  }
+
+  const pageNumber = Number(page);
+  const limitNumber = Number(limit);
+
+  if (!Number.isInteger(pageNumber) || pageNumber < 1) {
+    return res
+      .status(400)
+      .json({ message: "Page must be a positive integer." });
+  }
+
+  if (!Number.isInteger(limitNumber) || limitNumber < 1 || limitNumber > 100) {
+    return res
+      .status(400)
+      .json({ message: "Limit must be an integer between 1 and 100." });
   }
 
   let songs = await readData();
@@ -43,7 +57,17 @@ router.get("/", async (req, res) => {
     songs.sort((a, b) => direction * a[sort].localeCompare(b[sort]));
   }
 
-  res.status(200).json(songs);
+  const total = songs.length;
+  const start = (pageNumber - 1) * limitNumber;
+  const data = songs.slice(start, start + limitNumber);
+
+  res.status(200).json({
+    page: pageNumber,
+    limit: limitNumber,
+    total,
+    totalPages: Math.ceil(total / limitNumber),
+    data,
+  });
 });
 
 router.post("/", validateCreate, async (req, res) => {
