@@ -1,8 +1,8 @@
-const { readData, writeData } = require("../utils/file");
+const { readData } = require("../utils/file");
 
 const fields = ["title", "artist", "album", "releaseDate", "genre"];
 
-function validate(requireAll) {
+function validate(requireAllFields) {
   return async (req, res, next) => {
     const body = req.body || {};
     const cleaned = {};
@@ -12,7 +12,7 @@ function validate(requireAll) {
       const value = body[field];
 
       if (value === undefined) {
-        if (requireAll) errors.push(`${field} is required`);
+        if (requireAllFields) errors.push(`${field} is required`);
         continue;
       }
 
@@ -28,7 +28,7 @@ function validate(requireAll) {
       errors.push("releaseDate must be a valid date");
     }
 
-    if (!requireAll && Object.keys(cleaned).length === 0) {
+    if (!requireAllFields && Object.keys(cleaned).length === 0) {
       errors.push("At least one field is required");
     }
 
@@ -39,7 +39,7 @@ function validate(requireAll) {
       throw error;
     }
 
-    if (requireAll) {
+    if (requireAllFields) {
       let songs = await readData();
       const duplicate = songs.some(
         (song) =>
