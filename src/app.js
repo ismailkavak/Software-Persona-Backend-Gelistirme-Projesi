@@ -2,8 +2,7 @@ const express = require("express");
 const app = express();
 const songsRouter = require("./routes/songs");
 const logger = require("./middleware/logger");
-const errorHandler = require("./middleware/errorHandler");
-const notFoundHandler = require("./middleware/errorHandler");
+const { errorHandler, notFoundHandler } = require("./middleware/errorHandler");
 
 app.use(express.json());
 app.use(logger);
