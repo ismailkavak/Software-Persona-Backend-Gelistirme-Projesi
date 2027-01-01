@@ -150,5 +150,13 @@
     "album": "One Thing at a Time",
     "releaseDate": "2023-01-31",
     "genre": "Country"
+  },
+  {
+    "id": "e4f57g4c-bc8d-4655-bef4-5c2f1b74da85",
+    "title": "Flowers",
+    "artist": "Miley Cyrus",
+    "album": "Endless Summer Vacation",
+    "releaseDate": "2023-01-13",
+    "genre": "Pop"
   }
 ]
