@@ -112,7 +112,10 @@ All errors use the same format:
     ├── app.js
     └── server.js
 ```
+## Author
 
+**İsmail Kavak**
+- GitHub: [@ismailkavak](https://github.com/ismailkavak)
 ## Screenshots
 
 <details>
