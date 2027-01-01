@@ -122,30 +122,30 @@ All errors use the same format:
 ![Swagger UI](docs/screenshots/01-swagger-ui.png)
 
 ### List songs (GET /songs)
-![GET /songs](screenshots/02-get.png)
+![GET /songs](docs/screenshots/02-get.png)
 
 ### Create a song (POST /songs)
-![POST /songs](screenshots/03-post.png)
+![POST /songs](docs/screenshots/03-post.png)
 
 ### List songs after create
-![GET after POST](screenshots/04-get-after-post.png)
+![GET after POST](docs/screenshots/04-get-after-post.png)
 
 ### Get a song by ID (GET /songs/:id)
-![GET /songs/:id](screenshots/05-get-id.png)
+![GET /songs/:id](docs/screenshots/05-get-id.png)
 
 ### Update a song (PUT /songs/:id)
-![PUT /songs/:id](screenshots/06-put.png)
+![PUT /songs/:id](docs/screenshots/06-put.png)
 
 ### List songs after update
-![GET after PUT](screenshots/07-get-after-put.png)
+![GET after PUT](docs/screenshots/07-get-after-put.png)
 
 ### Delete a song (DELETE /songs/:id)
-![DELETE /songs/:id](screenshots/08-delete.png)
+![DELETE /songs/:id](docs/screenshots/08-delete.png)
 
 ### List songs after delete
-![GET after DELETE](screenshots/09-get-after-delete.png)
+![GET after DELETE](docs/screenshots/09-get-after-delete.png)
 
 ### Filter, sort and paginate
-![Filter, sort and paginate](screenshots/10-filter-sort-pagination.png)
+![Filter, sort and paginate](docs/screenshots/10-filter-sort-pagination.png)
 
 </details>
