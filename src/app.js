@@ -3,6 +3,8 @@ const app = express();
 const songsRouter = require("./routes/songs");
 const logger = require("./middleware/logger");
 const { errorHandler, notFoundHandler } = require("./middleware/errorHandler");
+const swaggerUi = require("swagger-ui-express");
+const swaggerSpec = require("../config/swagger");
 
 app.use(express.json());
 app.use(logger);
@@ -14,7 +16,7 @@ app.get("/", (req, res) => {
     message: "Music API is running!",
   });
 });
-// Error Handler içine yaz
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use(notFoundHandler);
 app.use(errorHandler);
 module.exports = app;
