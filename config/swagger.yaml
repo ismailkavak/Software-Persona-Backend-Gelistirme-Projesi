@@ -69,7 +69,7 @@ components:
       properties:
         title:
           type: string
-          example: Espresso
+          example: Please Please Please
         artist:
           type: string
           example: Sabrina Carpenter
