@@ -15,7 +15,7 @@ function validateSort(sort, order) {
   }
 }
 
-function validatePagination(page, limit) {
+function validatePagination(page, limit, totalSongs) {
   const pageNumber = Number(page);
   const limitNumber = Number(limit);
 
@@ -27,6 +27,13 @@ function validatePagination(page, limit) {
 
   if (!Number.isInteger(limitNumber) || limitNumber < 1 || limitNumber > 100) {
     const error = new Error("Limit must be an integer between 1 and 100.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const totalPages = Math.ceil(totalSongs / limitNumber);
+  if (totalSongs > 0 && pageNumber > totalPages) {
+    const error = new Error(`Page must be between 1 and ${totalPages}.`);
     error.statusCode = 400;
     throw error;
   }
