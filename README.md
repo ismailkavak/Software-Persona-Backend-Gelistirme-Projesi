@@ -119,7 +119,7 @@ All errors use the same format:
 <summary>Click to view API screenshots</summary>
 
 ### Swagger UI
-![Swagger UI](screenshots/01-swagger-ui.png)
+![Swagger UI](docs/screenshots/01-swagger-ui.png)
 
 ### List songs (GET /songs)
 ![GET /songs](screenshots/02-get.png)
