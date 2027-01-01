@@ -19,12 +19,13 @@ router.get("/", async (req, res) => {
   const { sort, order = "asc", page = 1, limit = 5 } = req.query;
   validateSort(sort, order);
   const songs = await readData();
+  const filteredSongs = filterSongs(songs, req.query);
   const { pageNumber, limitNumber } = validatePagination(
     page,
     limit,
-    songs.length,
+    filteredSongs.length,
   );
-  const result = sortSongs(filterSongs(songs, req.query), sort, order);
+  const result = sortSongs(filteredSongs, sort, order);
 
   res.status(200).json(paginateSongs(result, pageNumber, limitNumber));
 });
