@@ -1,3 +1,5 @@
+const { readData } = require("./file");
+
 const sortFields = ["title", "artist", "album", "genre", "releaseDate"];
 const filters = ["title", "artist", "album", "genre"];
 
@@ -41,6 +43,23 @@ function validatePagination(page, limit, totalSongs) {
   return { pageNumber, limitNumber };
 }
 
+async function checkDuplicate(title, artist, excludeId = null) {
+  const songs = await readData();
+
+  const duplicate = songs.some(
+    (song) =>
+      song.id !== excludeId && song.title === title && song.artist === artist,
+  );
+
+  if (duplicate) {
+    const error = new Error(
+      "A song with the same title and artist already exists.",
+    );
+    error.statusCode = 409;
+    throw error;
+  }
+}
+
 function sortSongs(songs, sort, order) {
   if (!sort) return songs;
   const direction = order === "desc" ? -1 : 1;
@@ -78,7 +97,7 @@ function findSongIndex(songs, id) {
   const songIndex = songs.findIndex((song) => song.id === id);
 
   if (songIndex === -1) {
-    const error = new Error("Song not found");
+    const error = new Error("Song not found.");
     error.statusCode = 404;
     throw error;
   }
@@ -88,6 +107,7 @@ function findSongIndex(songs, id) {
 module.exports = {
   validateSort,
   validatePagination,
+  checkDuplicate,
   sortSongs,
   filterSongs,
   paginateSongs,

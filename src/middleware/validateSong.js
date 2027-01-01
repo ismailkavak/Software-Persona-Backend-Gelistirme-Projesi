@@ -1,4 +1,5 @@
 const { readData } = require("../utils/file");
+const { checkDuplicate } = require("../utils/songHelpers");
 
 const fields = ["title", "artist", "album", "releaseDate", "genre"];
 
@@ -12,12 +13,12 @@ function validate(requireAllFields) {
       const value = body[field];
 
       if (value === undefined) {
-        if (requireAllFields) errors.push(`${field} is required`);
+        if (requireAllFields) errors.push(`${field} is required.`);
         continue;
       }
 
       if (typeof value !== "string" || value.trim() === "") {
-        errors.push(`${field} must be a non-empty string`);
+        errors.push(`${field} must be a non-empty string.`);
         continue;
       }
 
@@ -25,33 +26,32 @@ function validate(requireAllFields) {
     }
 
     if (cleaned.releaseDate && isNaN(Date.parse(cleaned.releaseDate))) {
-      errors.push("releaseDate must be a valid date");
+      errors.push("ReleaseDate must be a valid date.");
     }
 
     if (!requireAllFields && Object.keys(cleaned).length === 0) {
-      errors.push("At least one field is required");
+      errors.push("At least one field is required.");
     }
 
     if (errors.length > 0) {
-      const error = new Error("Validation failed");
+      const error = new Error("Validation failed.");
       error.statusCode = 400;
       error.errors = errors;
       throw error;
     }
 
-    if (requireAllFields) {
-      let songs = await readData();
-      const duplicate = songs.some(
-        (song) =>
-          song.title === cleaned.title && song.artist === cleaned.artist,
-      );
-      if (duplicate) {
-        const error = new Error(
-          "A song with the same title and artist already exists.",
-        );
-        error.statusCode = 409;
+    const songs = await readData();
 
-        throw error;
+    if (requireAllFields) {
+      await checkDuplicate(cleaned.title, cleaned.artist);
+    } else {
+      const currentSong = songs.find((song) => song.id === req.params.id);
+
+      if (currentSong) {
+        const title = cleaned.title ?? currentSong.title;
+        const artist = cleaned.artist ?? currentSong.artist;
+
+        await checkDuplicate(title, artist, req.params.id);
       }
     }
 

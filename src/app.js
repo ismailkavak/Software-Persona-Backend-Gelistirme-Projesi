@@ -9,7 +9,6 @@ const swaggerSpec = require("../config/swagger");
 app.use(express.json());
 app.use(logger);
 app.use("/songs", songsRouter);
-
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
