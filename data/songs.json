@@ -1,48 +1,48 @@
 [
   {
-    "id": "a81f3b92-6d4e-4c71-9a25-1e8b7f30d641",
-    "title": "DtMF",
-    "artist": "Bad Bunny",
-    "album": "DeBÍ TiRAR MáS FOToS",
-    "releaseDate": "2025-01-05",
-    "genre": "Latin"
-  },
-  {
-    "id": "b72e4c13-8f5a-4d62-b931-2f9c8e41a752",
-    "title": "God's Plan",
-    "artist": "Drake",
-    "album": "Scorpion",
-    "releaseDate": "2018-01-19",
-    "genre": "Hip Hop"
-  },
-  {
-    "id": "c63d5e24-9a6b-4e53-8c42-3a0d9f52b863",
-    "title": "Anti-Hero",
-    "artist": "Taylor Swift",
-    "album": "Midnights",
-    "releaseDate": "2022-10-21",
+    "id": "f1a2b3c4-d5e6-4789-a012-345678901234",
+    "title": "Sorry",
+    "artist": "Justin Bieber",
+    "album": "Purpose",
+    "releaseDate": "2015-10-23",
     "genre": "Pop"
   },
   {
-    "id": "d54e6f35-ab7c-4f44-9d53-4b1e0a63c974",
-    "title": "Blinding Lights",
-    "artist": "The Weeknd",
-    "album": "After Hours",
-    "releaseDate": "2019-11-29",
-    "genre": "Synth-pop"
+    "id": "a2b3c4d5-e6f7-4890-b123-456789012345",
+    "title": "Love Yourself",
+    "artist": "Justin Bieber",
+    "album": "Purpose",
+    "releaseDate": "2015-11-09",
+    "genre": "Pop"
   },
   {
-    "id": "e45f7046-bc8d-4055-8e64-5c2f1b74da85",
-    "title": "Dynamite",
-    "artist": "BTS",
-    "album": "BE",
-    "releaseDate": "2020-08-21",
-    "genre": "K-pop"
+    "id": "b3c4d5e6-f7a8-4901-c234-567890123456",
+    "title": "What Do You Mean?",
+    "artist": "Justin Bieber",
+    "album": "Purpose",
+    "releaseDate": "2015-08-28",
+    "genre": "Dance Pop"
+  },
+  {
+    "id": "c4d5e6f7-a8b9-4012-d345-678901234567",
+    "title": "Yummy",
+    "artist": "Justin Bieber",
+    "album": "Changes",
+    "releaseDate": "2020-01-03",
+    "genre": "R&B"
+  },
+  {
+    "id": "d5e6f7a8-b9c0-4123-e456-789012345678",
+    "title": "Peaches",
+    "artist": "Justin Bieber",
+    "album": "Justice",
+    "releaseDate": "2021-03-19",
+    "genre": "R&B"
   },
   {
     "id": "f5608157-cd9e-4166-9f75-6d3a2c85eb96",
     "title": "Peaches",
-    "artist": "Justin Bieber",
+    "artist": "Taylor Swift",
     "album": "Justice",
     "releaseDate": "2021-03-19",
     "genre": "R&B"
