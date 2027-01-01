@@ -1,66 +1,162 @@
 [
   {
-    "id": "1",
-    "title": "Aohemian Rhapsody",
-    "artist": "Queen",
-    "album": "A Night at the Opera",
-    "releaseDate": "1975-10-31",
-    "genre": "Rock"
+    "id": "a81f3b92-6d4e-4c71-9a25-1e8b7f30d641",
+    "title": "DtMF",
+    "artist": "Bad Bunny",
+    "album": "DeBÍ TiRAR MáS FOToS",
+    "releaseDate": "2025-01-05",
+    "genre": "Latin"
   },
   {
-    "id": "2",
-    "title": "Billie Jean",
-    "artist": "Michael Jackson",
-    "album": "Thriller",
-    "releaseDate": "1983-01-02",
+    "id": "b72e4c13-8f5a-4d62-b931-2f9c8e41a752",
+    "title": "God's Plan",
+    "artist": "Drake",
+    "album": "Scorpion",
+    "releaseDate": "2018-01-19",
+    "genre": "Hip Hop"
+  },
+  {
+    "id": "c63d5e24-9a6b-4e53-8c42-3a0d9f52b863",
+    "title": "Anti-Hero",
+    "artist": "Taylor Swift",
+    "album": "Midnights",
+    "releaseDate": "2022-10-21",
     "genre": "Pop"
   },
   {
-    "id": "5c7cf229-8cba-49c7-9499-05c62ab22135",
-    "title": "Cohemian Rhapsody",
-    "artist": "ismaill",
-    "album": "A Night at the Opera",
-    "releaseDate": "1975-10-31",
-    "genre": "Rock"
+    "id": "d54e6f35-ab7c-4f44-9d53-4b1e0a63c974",
+    "title": "Blinding Lights",
+    "artist": "The Weeknd",
+    "album": "After Hours",
+    "releaseDate": "2019-11-29",
+    "genre": "Synth-pop"
   },
   {
-    "id": "4382a83a-7641-4d86-badd-50343dc542c9",
-    "title": "Dohemian Rhapsody",
-    "artist": "Queen",
-    "album": "A Night at the Opera",
-    "releaseDate": "10-11-2016",
-    "genre": "Rock"
+    "id": "e45f7046-bc8d-4055-8e64-5c2f1b74da85",
+    "title": "Dynamite",
+    "artist": "BTS",
+    "album": "BE",
+    "releaseDate": "2020-08-21",
+    "genre": "K-pop"
   },
   {
-    "id": "401db118-1001-4eb7-ab54-b9e2c52c0086",
-    "title": "Eohemian Rhapsody",
-    "artist": "Queen",
-    "album": "A Night at the Opera",
-    "releaseDate": "10-11-2016",
-    "genre": "Rock"
+    "id": "f5608157-cd9e-4166-9f75-6d3a2c85eb96",
+    "title": "Peaches",
+    "artist": "Justin Bieber",
+    "album": "Justice",
+    "releaseDate": "2021-03-19",
+    "genre": "R&B"
   },
   {
-    "id": "44e82239-c468-495b-9e75-6262ca7e5ec0",
-    "title": "Hohemian Rhapsody",
-    "artist": "Queen",
-    "album": "A Night at the Opera",
-    "releaseDate": "10-11-2016",
-    "genre": "Rock"
+    "id": "06719268-deaf-4277-a086-7e4b3d96fc07",
+    "title": "That's What I Like",
+    "artist": "Bruno Mars",
+    "album": "24K Magic",
+    "releaseDate": "2017-01-30",
+    "genre": "Funk"
   },
   {
-    "id": "70dc45a2-2348-41b5-aefd-2645284feaa5",
-    "title": "Pohemian Rhapsody",
-    "artist": "Queen",
-    "album": "A Night at the Opera",
-    "releaseDate": "10-11-2016",
-    "genre": "Rock"
+    "id": "1782a379-efb0-4388-b197-8f5c4ea70d18",
+    "title": "we can't be friends",
+    "artist": "Ariana Grande",
+    "album": "Eternal Sunshine",
+    "releaseDate": "2024-03-08",
+    "genre": "Pop"
   },
   {
-    "id": "2bb748c0-e1ee-4279-8a12-71cf7946c2ac",
-    "title": "Lohemian Rhapsodyy",
-    "artist": "Queen",
-    "album": "A Night at the Opera",
-    "releaseDate": "10-11-2016",
-    "genre": "Rock"
+    "id": "2893b480-f0c1-4499-92a8-906d5fb81e29",
+    "title": "Kesariya",
+    "artist": "Arijit Singh",
+    "album": "Brahmastra",
+    "releaseDate": "2022-07-17",
+    "genre": "Indian Pop"
+  },
+  {
+    "id": "39a4c591-01d2-45aa-83b9-a17e60c92f3a",
+    "title": "vampire",
+    "artist": "Olivia Rodrigo",
+    "album": "GUTS",
+    "releaseDate": "2023-06-30",
+    "genre": "Pop Rock"
+  },
+  {
+    "id": "4ab5d6a2-12e3-46bb-94ca-b28f71da304b",
+    "title": "BIRDS OF A FEATHER",
+    "artist": "Billie Eilish",
+    "album": "HIT ME HARD AND SOFT",
+    "releaseDate": "2024-05-17",
+    "genre": "Alternative Pop"
+  },
+  {
+    "id": "5bc6e7b3-23f4-47cc-a5db-c39082eb415c",
+    "title": "Espresso",
+    "artist": "Sabrina Carpenter",
+    "album": "Short n' Sweet",
+    "releaseDate": "2024-04-11",
+    "genre": "Pop"
+  },
+  {
+    "id": "6cd7f8c4-3405-48dd-b6ec-d4a193fc526d",
+    "title": "Not Like Us",
+    "artist": "Kendrick Lamar",
+    "album": "GNX",
+    "releaseDate": "2024-05-04",
+    "genre": "Hip Hop"
+  },
+  {
+    "id": "7de809d5-4516-49ee-87fd-e5b2a40d637e",
+    "title": "Houdini",
+    "artist": "Dua Lipa",
+    "album": "Radical Optimism",
+    "releaseDate": "2023-11-09",
+    "genre": "Dance Pop"
+  },
+  {
+    "id": "8ef91ae6-5627-40ff-98ae-f6c3b51e748f",
+    "title": "Shape of You",
+    "artist": "Ed Sheeran",
+    "album": "Divide",
+    "releaseDate": "2017-01-06",
+    "genre": "Pop"
+  },
+  {
+    "id": "9fa02bf7-6738-4100-a9bf-07d4c62f8590",
+    "title": "FE!N",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
+    "releaseDate": "2023-07-28",
+    "genre": "Hip Hop"
+  },
+  {
+    "id": "a0b13c08-7849-4211-bac0-18e5d73096a1",
+    "title": "PROVENZA",
+    "artist": "Karol G",
+    "album": "MAÑANA SERÁ BONITO",
+    "releaseDate": "2022-04-22",
+    "genre": "Reggaeton"
+  },
+  {
+    "id": "b1c24d19-895a-4322-8bd1-29f6e841a7b2",
+    "title": "Kill Bill",
+    "artist": "SZA",
+    "album": "SOS",
+    "releaseDate": "2022-12-09",
+    "genre": "R&B"
+  },
+  {
+    "id": "c2d35e2a-9a6b-4433-9ce2-3a07f952b8c3",
+    "title": "As It Was",
+    "artist": "Harry Styles",
+    "album": "Harry's House",
+    "releaseDate": "2022-04-01",
+    "genre": "Pop"
+  },
+  {
+    "id": "d3e46f3b-ab7c-4544-adf3-4b18a063c9d4",
+    "title": "Last Night",
+    "artist": "Morgan Wallen",
+    "album": "One Thing at a Time",
+    "releaseDate": "2023-01-31",
+    "genre": "Country"
   }
 ]
